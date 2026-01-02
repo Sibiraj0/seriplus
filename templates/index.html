@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeriPlus - Advanced Silkworm Health Diagnostics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Phosphor Icons for modern, clean icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="ph ph-butterfly" style="color: var(--primary);"></i>
+                <span>SeriPlus</span>
+            </div>
+            <div class="lang-selector">
+                <select id="languageSelect">
+                    <option value="English">English</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="Malayalam">Malayalam</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Advanced Silkworm<br><span class="highlight">Health Diagnostics</span></h1>
+                <p class="subtitle">Instantly detect diseases using AI to ensure a healthy silkworm batch.</p>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="container">
+                <div class="upload-card" id="drop-area">
+                    <div class="upload-icon">
+                        <i class="ph ph-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Upload Silkworm Image</h3>
+                    <p>Drag & drop or click to select</p>
+                    <input type="file" id="fileElem" accept="image/*" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileElem').click()">Select
+                        File</button>
+                    <p id="fileName" class="file-name"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loadingSection" class="hidden">
+            <div class="container">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <p>Analyzing with Gemini AI...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="container">
+                <h2>Analysis Results</h2>
+                <div class="results-grid">
+                    <!-- Step 1: Status -->
+                    <div class="result-card status-card" id="card-status">
+                        <div class="card-icon"><i class="ph ph-heartbeat"></i></div>
+                        <div class="card-content">
+                            <h4>Health Status</h4>
+                            <p id="res-status">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Disease Name -->
+                    <div class="result-card" id="card-disease">
+                        <div class="card-icon"><i class="ph ph-virus"></i></div>
+                        <div class="card-content">
+                            <h4>Disease Name</h4>
+                            <p id="res-disease">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Explanation -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-info"></i></div>
+                        <div class="card-content">
+                            <h4>Explanation</h4>
+                            <p id="res-explanation">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Causes -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-warning-circle"></i></div>
+                        <div class="card-content">
+                            <h4>Causes</h4>
+                            <ul id="res-causes"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Preventive Measures -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-shield-check"></i></div>
+                        <div class="card-content">
+                            <h4>Treatment & Prevention</h4>
+                            <ul id="res-prevention"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Best Practices -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-plant"></i></div>
+                        <div class="card-content">
+                            <h4>Sericulture Best Practices</h4>
+                            <ul id="res-practices"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="container">
+                <div class="about-card">
+                    <h3>About SeriPlus</h3>
+                    <p>SeriPlus uses Google Gemini AI to analyze silkworm images and help sericulturists take fast and
+                        correct action to reduce cocoon loss. Our mission is to empower sericulture with advanced
+                        technology.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Designed and developed by <strong>SeriPlus Team</strong></p>
+                <p class="small">Powered by SeriPlus AI Research Team | Built with innovation for farmers</p>
+                <p class="copyright">&copy; 2024 SeriPlus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
