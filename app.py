@@ -73,23 +73,17 @@ def analyze():
         
         # Prepare the prompt
         prompt = f"""
-        Analyze this image related to Sericulture. It could be any of the following stages: 
-        1. Egg Stage
-        2. Larval (Caterpillar/Silkworm) Stage
-        3. Pupal (Cocoon) Stage
-        4. Adult Moth Stage
-
-        Provide a health and status report in {language}.
+        Analyze this silkworm image and provide a health report in {language}.
         
         Return the response strictly as a JSON object with the following keys:
-        1. "status": "Diseased", "Healthy", or "Stage Identified" (if just identifying the stage).
-        2. "disease_name": Name of the disease (or "None" if healthy).
-        3. "explanation": Identified stage and a short, simple explanation of its condition (farmer-friendly).
-        4. "causes": A list of causes for any issues found (or empty if healthy).
-        5. "preventive_measures": A list of preventive measures and treatments (or specific care tips for this stage).
-        6. "farming_best_practices": A list of best practices for this specific stage.
+        1. "status": "Diseased" or "Healthy"
+        2. "disease_name": Name of the disease (or "None" if healthy)
+        3. "explanation": A short, simple explanation of the condition (farmer-friendly).
+        4. "causes": A list of causes for this disease.
+        5. "preventive_measures": A list of preventive measures and treatments.
+        6. "farming_best_practices": A list of best practices to avoid this in the future.
         
-        If the image is not relevant to sericulture (none of the above stages), set "status" to "Unknown" and explain that the image is not recognized.
+        If the image is not of a silkworm, set "status" to "Unknown" and explain that the image is not recognized.
         Ensure the language used for the values is strictly {language}.
         """
         

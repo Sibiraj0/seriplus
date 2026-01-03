@@ -42,52 +42,94 @@
             </div>
         </section>
 
-        <!-- Main Split Container -->
-        <div class="split-container container">
-            <!-- Left Side: Upload -->
-            <div class="split-left">
-                <section class="upload-section">
-                    <div class="upload-card" id="drop-area">
-                        <div class="upload-icon">
-                            <i class="ph ph-cloud-arrow-up"></i>
-                        </div>
-                        <h3>Upload Silkworm Image</h3>
-                        <p>Drag & drop or click to select</p>
-                        <input type="file" id="fileElem" accept="image/*" hidden>
-                        <button class="btn-primary" onclick="document.getElementById('fileElem').click()">Select
-                            File</button>
-                        <p id="fileName" class="file-name"></p>
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="container">
+                <div class="upload-card" id="drop-area">
+                    <div class="upload-icon">
+                        <i class="ph ph-cloud-arrow-up"></i>
                     </div>
-                </section>
-
-                <!-- Loading Section (Kept on left or center? Left seems better attached to action) -->
-                <section id="loadingSection" class="hidden">
-                    <div class="loader-container">
-                        <div class="spinner"></div>
-                        <p>Analyzing with Gemini AI...</p>
-                    </div>
-                </section>
+                    <h3>Upload Silkworm Image</h3>
+                    <p>Drag & drop or click to select</p>
+                    <input type="file" id="fileElem" accept="image/*" hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileElem').click()">Select
+                        File</button>
+                    <p id="fileName" class="file-name"></p>
+                </div>
             </div>
+        </section>
 
-            <!-- Right Side: Results -->
-            <div class="split-right">
-                <section id="resultsSection" class="results-section hidden">
-                    <h2 class="results-title">Analysis Results</h2>
-                    <!-- Dynamic Accordion Container -->
-                    <div id="results-accordion" class="accordion-list">
-                        <!-- Results will be injected here by script.js -->
+        <!-- Loading Section -->
+        <section id="loadingSection" class="hidden">
+            <div class="container">
+                <div class="loader-container">
+                    <div class="spinner"></div>
+                    <p>Analyzing with Gemini AI...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="container">
+                <h2>Analysis Results</h2>
+                <div class="results-grid">
+                    <!-- Step 1: Status -->
+                    <div class="result-card status-card" id="card-status">
+                        <div class="card-icon"><i class="ph ph-heartbeat"></i></div>
+                        <div class="card-content">
+                            <h4>Health Status</h4>
+                            <p id="res-status">--</p>
+                        </div>
                     </div>
-                </section>
 
-                <!-- Blank State / Placeholder for Right Side -->
-                <div id="resultsPlaceholder" class="results-placeholder">
-                    <div class="placeholder-content">
-                        <i class="ph ph-notepad"></i>
-                        <p>Upload an image to see the diagnostic report here.</p>
+                    <!-- Step 2: Disease Name -->
+                    <div class="result-card" id="card-disease">
+                        <div class="card-icon"><i class="ph ph-virus"></i></div>
+                        <div class="card-content">
+                            <h4>Disease Name</h4>
+                            <p id="res-disease">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Explanation -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-info"></i></div>
+                        <div class="card-content">
+                            <h4>Explanation</h4>
+                            <p id="res-explanation">--</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Causes -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-warning-circle"></i></div>
+                        <div class="card-content">
+                            <h4>Causes</h4>
+                            <ul id="res-causes"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Preventive Measures -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-shield-check"></i></div>
+                        <div class="card-content">
+                            <h4>Treatment & Prevention</h4>
+                            <ul id="res-prevention"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Best Practices -->
+                    <div class="result-card full-width">
+                        <div class="card-icon"><i class="ph ph-plant"></i></div>
+                        <div class="card-content">
+                            <h4>Sericulture Best Practices</h4>
+                            <ul id="res-practices"></ul>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- About Section -->
         <section class="about-section">
